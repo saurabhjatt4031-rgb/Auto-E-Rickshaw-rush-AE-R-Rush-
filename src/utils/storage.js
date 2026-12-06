@@ -1,7 +1,7 @@
 const STORAGE_KEY = 'auto_rickshaw_rush_save_v1';
 
 export const DEFAULT_SAVE = {
-    coins:50000,
+    coins:250,
     selectedVehicle: 'classic_auto',
     unlockedVehicles: ['classic_auto'],
     vehicleColors: {
