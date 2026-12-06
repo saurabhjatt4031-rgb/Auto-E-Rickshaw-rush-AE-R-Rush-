@@ -1,0 +1,268 @@
+:root {
+    --font-display: 'Russo One', system-ui, sans-serif;
+    --font-ui: 'Chakra Petch', system-ui, sans-serif;
+    --accent-yellow: #facc15;
+    --accent-green: #22c55e;
+    --accent-cyan: #06b6d4;
+    --accent-orange: #f97316;
+    --accent-red: #ef4444;
+    --glass: rgba(10, 15, 30, 0.72);
+    --glass-border: rgba(255, 255, 255, 0.16);
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #070b14;
+    color: #f8fafc;
+    font-family: var(--font-ui);
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.app-shell {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.canvas-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+
+.arcade-title {
+    font-family: var(--font-display);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+
+/* Arcade Buttons */
+
+.btn-arcade {
+    font-family: var(--font-display);
+    border: 2px solid rgba(255, 255, 255, 0.22);
+    border-radius: 14px;
+    padding: 12px 22px;
+    color: #fff;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+}
+
+.btn-arcade:hover:not(:disabled) {
+    transform: translateY(-2px) scale(1.02);
+    filter: brightness(1.08);
+}
+
+.btn-arcade:active:not(:disabled) {
+    transform: translateY(1px) scale(0.98);
+}
+
+.btn-arcade:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #facc15 0%, #f97316 100%);
+    color: #111827;
+    border-color: #fef08a;
+    box-shadow: 0 8px 28px rgba(249, 115, 22, 0.45);
+}
+
+.btn-green {
+    background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+}
+
+.btn-cyan {
+    background: linear-gradient(135deg, #06b6d4 0%, #2563eb 100%);
+}
+
+.btn-dark {
+    background: rgba(15, 23, 42, 0.86);
+    backdrop-filter: blur(10px);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+}
+
+
+/* Glass Panels */
+
+.glass-panel {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+
+/* Speed lines overlay during Nitro */
+
+.speed-lines {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: radial-gradient( circle at center, transparent 45%, rgba(6, 182, 212, 0.2) 78%, rgba(59, 130, 246, 0.42) 100%);
+    animation: nitroPulse 0.25s infinite alternate;
+    z-index: 4;
+}
+
+@keyframes nitroPulse {
+    from {
+        opacity: 0.65;
+        transform: scale(1);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.03);
+    }
+}
+
+
+/* Police siren overlay */
+
+.siren-flash {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    animation: sirenSweep 0.6s infinite;
+}
+
+@keyframes sirenSweep {
+    0%,
+    49% {
+        box-shadow: inset 0 0 85px rgba(239, 68, 68, 0.35);
+    }
+    50%,
+    100% {
+        box-shadow: inset 0 0 85px rgba(59, 130, 246, 0.35);
+    }
+}
+
+
+/* Touch Controls */
+
+.touch-pad-btn {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background: rgba(15, 23, 42, 0.48);
+    border: 2px solid rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    font-family: var(--font-display);
+    transition: transform 0.08s ease, background 0.08s ease;
+}
+
+.touch-pad-btn.active {
+    transform: scale(0.93);
+    background: rgba(250, 204, 21, 0.42);
+    border-color: #facc15;
+}
+
+.touch-pad-btn.nitro-btn.active,
+.touch-pad-btn.nitro-ready {
+    border-color: #22d3ee;
+    box-shadow: 0 0 18px rgba(34, 211, 238, 0.45);
+}
+
+.touch-pad-btn.drift-btn.active {
+    background: rgba(249, 115, 22, 0.55);
+    border-color: #fb923c;
+}
+
+
+/* Modal Backdrop */
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(4, 8, 18, 0.72);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 30;
+}
+
+.modal-card {
+    width: min(960px, 100%);
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 22px;
+}
+
+
+/* Countdown pop */
+
+@keyframes countdownPop {
+    0% {
+        transform: scale(2.1);
+        opacity: 0;
+    }
+    35% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(0.92);
+        opacity: 0.95;
+    }
+}
+
+.countdown-text {
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 12vw, 8.5rem);
+    text-shadow: 0 10px 35px rgba(0, 0, 0, 0.75);
+    animation: countdownPop 0.85s ease-out;
+}
+
+
+/* Scrollbar styling */
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.4);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(250, 204, 21, 0.5);
+    border-radius: 4px;
+}
